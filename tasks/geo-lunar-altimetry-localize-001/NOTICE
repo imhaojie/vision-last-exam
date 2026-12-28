@@ -1,0 +1,3 @@
+Source: USGS Astrogeology Science Center / NASA Lunar Reconnaissance Orbiter (LRO) Planetary Maps WMS (layers LROC_WAC optical mosaic and LOLA_color laser altimetry DEM, lunar farside highlands 120E-160E, 20S-0N; https://planetarymaps.usgs.gov/).
+License: Public Domain (NASA / USGS US Government work).
+Sanitization: Exported as clean metadata-free grayscale PNGs; non-iconic farside highland regions selected to prevent geographic memorization shortcuts.

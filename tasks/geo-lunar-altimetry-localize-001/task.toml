@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/geo-lunar-altimetry-localize-001"
+version = "0.1.0"
+description = "Cross-modal 2D localization and 90-degree orientation recovery of 8 rotated NASA LRO LOLA laser-altimetry elevation patches across 2 farside lunar highland LROC WAC optical mosaics"
+keywords = ["vle", "superhuman-vision", "planetary-science", "lunar-altimetry", "lola", "lroc", "cross-modal-localization", "D05", "geo"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D05 Civil & Earth Sciences"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+source_platform = "usgs_astrogeology"
+source_id = "lro-wac-lola-farside-120E-160E-20S-0N"
+source_license = "Public-Domain-NASA-USGS"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 10
+image_resolution = "1024x1024 (mosaics), 192x192 (altimetry patches)"
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 8/8 LOLA laser-altimetry patches match exact LROC WAC mosaic, Euclidean center error <= 12.0 px, and exact clockwise rotation in {0, 90, 180, 270}"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
