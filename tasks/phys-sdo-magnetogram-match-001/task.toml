@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/phys-sdo-magnetogram-match-001"
+version = "0.1.0"
+description = "Cross-modal bijective matching and 90-degree orientation recovery between 8 real NASA SDO photospheric HMI magnetograms and 8 shuffled, rotated AIA 171A EUV solar corona images"
+keywords = ["vle", "superhuman-vision", "solar-physics", "magnetogram", "euv", "cross-modal-bijection", "D01", "phys"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "nasa_sdo"
+source_id = "sdo-hmi-aia171-2022-2024-8dates"
+source_license = "Public-Domain-NASA-SDO"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 16
+image_resolution = "512x512"
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 8/8 HMI magnetogram to AIA 171A EUV pairs form the exact ground-truth bijection AND all 8/8 clockwise rotation angles in {0, 90, 180, 270} match exactly"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

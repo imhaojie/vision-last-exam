@@ -1,0 +1,3 @@
+Source: NASA Solar Dynamics Observatory (SDO) Atmospheric Imaging Assembly (AIA 171A) and Helioseismic and Magnetic Imager (HMI Magnetogram) browse archive (https://sdo.gsfc.nasa.gov/assets/img/browse/).
+License: Public Domain (NASA / US Government work, courtesy of NASA/SDO and the AIA, EVE, and HMI science teams).
+Sanitization: Central solar-disk crops (768x768 -> 512x512) with circular mask strictly removing all NASA footer timestamps and border annotations; EXIF metadata stripped.
