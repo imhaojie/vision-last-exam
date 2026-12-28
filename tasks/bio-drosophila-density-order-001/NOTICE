@@ -1,0 +1,3 @@
+Source: Broad Bioimage Benchmark Collection BBBC007 v1 (Drosophila melanogaster Kc167 cells, DNA and Actin channels plus human-expert ground-truth outlines; Jones et al., Carpenter Lab, Broad Institute, https://bbbc.broadinstitute.org/BBBC007).
+License: CC0 1.0 Universal (Public Domain Dedication, per Broad Institute BBBC007 image license).
+Sanitization: 6 identical 400x400 fields exported as clean metadata-free grayscale PNG pairs (DNA + Actin); original well filenames anonymized to field_01..field_06.
